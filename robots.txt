@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /
+
+# This is a private client proposal. Not for indexation.
+# Shareable by URL only. All pages carry noindex meta.

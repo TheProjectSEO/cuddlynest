@@ -78,6 +78,45 @@ h2 { font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1.2; max
 .move-artifacts li::before { content: '→'; color: var(--accent); position: absolute; left: 0; font-weight: 700; }
 .move-why { margin-top: 16px; font-size: 14px; color: var(--ink-light); font-style: italic; max-width: 760px; }
 
+/* Page category grid (Move 2) */
+.page-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: 12px; }
+.page-cat { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+.page-cat-letter { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: var(--accent); letter-spacing: 0.7px; }
+.page-cat-name { font-family: 'Fraunces', serif; font-size: 14px; font-weight: 700; color: var(--ink); margin-top: 4px; line-height: 1.3; }
+.page-cat-ex { font-size: 12px; color: var(--ink-light); margin-top: 4px; line-height: 1.5; font-style: italic; }
+.page-cat-vol { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-mid); margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border-light); }
+
+/* Content engine pipeline */
+.engine-pipeline { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 28px; position: relative; }
+.engine-stage { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; position: relative; }
+.engine-stage::after { content: '→'; position: absolute; right: -12px; top: 50%; transform: translateY(-50%); font-family: 'Fraunces', serif; font-size: 22px; color: var(--accent); font-weight: 700; z-index: 2; background: var(--bg-alt); padding: 0 4px; line-height: 1; display: none; }
+@media (min-width: 1200px) {
+  .engine-stage:not(:last-child)::after { display: block; }
+}
+.engine-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: var(--accent); color: white; border-radius: 6px; font-family: 'Fraunces', serif; font-weight: 700; font-size: 13px; margin-bottom: 12px; }
+.engine-title { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.engine-tool { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: var(--accent); margin-top: 6px; padding: 3px 7px; background: var(--accent-soft); border-radius: 3px; display: inline-block; letter-spacing: 0.4px; }
+.engine-desc { font-size: 12px; color: var(--ink-mid); line-height: 1.55; margin-top: 10px; }
+.engine-out { font-size: 11px; color: var(--ink-light); margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-light); }
+.engine-out strong { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }
+
+/* Engine output example */
+.engine-example { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 22px 24px; margin-top: 24px; }
+.engine-example-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 10px; }
+.engine-example-h { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 700; color: var(--ink); }
+.engine-example-flow { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; align-items: center; }
+.engine-example-step { background: var(--bg-alt); border-radius: 6px; padding: 8px 12px; font-size: 12px; color: var(--ink-mid); }
+.engine-example-step strong { color: var(--ink); font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 2px; color: var(--accent); }
+.engine-example-arrow { color: var(--accent); font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; }
+
+/* Scale math */
+.scale-row { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 22px; }
+.scale-cell { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; }
+.scale-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-light); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }
+.scale-val { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 800; color: var(--ink); margin-top: 4px; letter-spacing: -0.5px; line-height: 1; }
+.scale-val em { color: var(--accent); font-style: normal; }
+.scale-sub { font-size: 12px; color: var(--ink-mid); margin-top: 6px; line-height: 1.4; }
+
 /* Table */
 .tbl-wrap { margin-top: 26px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: white; }
 .tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -217,6 +256,63 @@ h2 { font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1.2; max
           <li>Per-microsite tracking integrated into the composite dashboard</li>
         </ul>
       </div>
+
+      <div class="move-artifacts" style="background: white; border-left-color: var(--ink-light); margin-top: 14px;">
+        <div class="move-artifacts-label" style="color: var(--ink-mid);">Page categories we can build (per microsite, per language)</div>
+        <p style="font-size: 13px; color: var(--ink-mid); line-height: 1.6; margin-bottom: 12px;">Each category is a programmatic template fed by inventory + our content engine. At Q2 pilot scale we ship one category deeply across one geo. At Q3+ we add categories and languages.</p>
+        <div class="page-grid">
+          <div class="page-cat">
+            <div class="page-cat-letter">Cat A</div>
+            <div class="page-cat-name">Niche stay × city</div>
+            <div class="page-cat-ex">"Pet-friendly cabins in Vermont", "Eco-lodges in Costa Rica"</div>
+            <div class="page-cat-vol">Long-tail · uncontested</div>
+          </div>
+          <div class="page-cat">
+            <div class="page-cat-letter">Cat B</div>
+            <div class="page-cat-name">Lifestyle × city</div>
+            <div class="page-cat-ex">"Digital nomad stays in Lisbon", "Solo traveler hostels in Bangkok"</div>
+            <div class="page-cat-vol">Growing intent · low competition</div>
+          </div>
+          <div class="page-cat">
+            <div class="page-cat-letter">Cat C</div>
+            <div class="page-cat-name">Payment-method × city</div>
+            <div class="page-cat-ex">"Crypto-payable hotels in Dubai", "Bitcoin-friendly stays in Berlin"</div>
+            <div class="page-cat-vol">CN's true differentiator · zero competition</div>
+          </div>
+          <div class="page-cat">
+            <div class="page-cat-letter">Cat D</div>
+            <div class="page-cat-name">Stay-type × micro-region</div>
+            <div class="page-cat-ex">"Treehouses near Smoky Mountains", "Glamping near Yellowstone"</div>
+            <div class="page-cat-vol">Niche-specific authority sites only</div>
+          </div>
+          <div class="page-cat">
+            <div class="page-cat-letter">Cat E</div>
+            <div class="page-cat-name">Event / seasonal × city</div>
+            <div class="page-cat-ex">"Where to stay for Coachella 2026", "Christmas markets stays Vienna"</div>
+            <div class="page-cat-vol">High velocity · seasonal repeat traffic</div>
+          </div>
+          <div class="page-cat">
+            <div class="page-cat-letter">Cat F</div>
+            <div class="page-cat-name">Long-stay × city</div>
+            <div class="page-cat-ex">"Monthly rentals in Bali", "Quarterly stays in Mexico City"</div>
+            <div class="page-cat-vol">Remote-worker segment · Airbnb gap</div>
+          </div>
+          <div class="page-cat">
+            <div class="page-cat-letter">Cat G</div>
+            <div class="page-cat-name">Comparison / alternative</div>
+            <div class="page-cat-ex">"Hostelworld alternatives in Bangkok", "Hotels with kitchen vs apartments {city}"</div>
+            <div class="page-cat-vol">High purchase intent · undercovered</div>
+          </div>
+          <div class="page-cat">
+            <div class="page-cat-letter">Cat H</div>
+            <div class="page-cat-name">Localized budget × city</div>
+            <div class="page-cat-ex">"Hôtels pas chers à Paris", "Günstige Hotels in Berlin"</div>
+            <div class="page-cat-vol">Per-language search universe · 5x reach via Mistral pipeline</div>
+          </div>
+        </div>
+        <p style="font-size: 12px; color: var(--ink-light); margin-top: 14px; line-height: 1.55; font-style: italic;">Math at scale: 8 categories × 200 cities × 5 languages = 8,000 unique pages. Booking and Expedia's filtered search results don't compete because they aren't dedicated landing pages with schema, FAQ, and citation-capsule format. Q3+ tier-up funds the build to 1,000+ pages; Q2 pilot ships ~50 pages in one category × one geo to prove the engine.</p>
+      </div>
+
       <p class="move-why">Why this wins: these queries are uncontested. Big OTAs do not invest in niche or non-English content at depth. Each microsite becomes a compounding authority surface in a space where CN does not have to outspend anyone.</p>
     </div>
 
@@ -250,6 +346,94 @@ h2 { font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1.2; max
 </section>
 
 <section style="background: var(--bg-alt);">
+  <div class="wrap">
+    <div class="sec-kicker">The content engine</div>
+    <h2>How we ship 50+ unique, ranking-grade pages per microsite — without hiring a content team</h2>
+    <p class="sec-lede">Most agencies' answer for "scale content" is "hire writers." Ours is a 5-stage automated pipeline that combines our pre-trained SEO model, live SERP intelligence, keyword research APIs, competitor scraping at scale, and a content agent that synthesizes everything into ranking-grade pages. This is the capability that makes Move 2 (microsites) and Move 3 (agents) deliverable at $3K rather than $30K.</p>
+
+    <div class="engine-pipeline">
+      <div class="engine-stage">
+        <div class="engine-num">1</div>
+        <div class="engine-title">Pre-trained SEO model</div>
+        <div class="engine-tool">seo_query_kb · Qwen 3.5-27B fine-tuned</div>
+        <div class="engine-desc">Our agency's own model, grounded on Backlinko, Moz, Ahrefs, SEJ, and Google Search Central documentation. Tells us per-query the optimal content depth, schema set, SERP features to target, and internal linking patterns.</div>
+        <div class="engine-out"><strong>Output</strong><br/>Per-query content recipe</div>
+      </div>
+      <div class="engine-stage">
+        <div class="engine-num">2</div>
+        <div class="engine-title">Keyword research at scale</div>
+        <div class="engine-tool">DataForSEO Labs API</div>
+        <div class="engine-desc">Pulls volume, difficulty, SERP features, related queries, and intent classification for any seed × geo × language combination. Generates the prioritized keyword universe for the microsite in minutes, not days.</div>
+        <div class="engine-out"><strong>Output</strong><br/>Ranked keyword universe with priority + intent</div>
+      </div>
+      <div class="engine-stage">
+        <div class="engine-num">3</div>
+        <div class="engine-title">SERP research per query</div>
+        <div class="engine-tool">DataForSEO SERP API</div>
+        <div class="engine-desc">Live SERP for every target query. Extracts top 10 ranking competitors, AI Overview presence, People Also Ask, featured snippets, image results. Reveals exactly what Google rewards for that query right now.</div>
+        <div class="engine-out"><strong>Output</strong><br/>Per-query SERP intelligence + ranking blueprint</div>
+      </div>
+      <div class="engine-stage">
+        <div class="engine-num">4</div>
+        <div class="engine-title">Competitor content harvest</div>
+        <div class="engine-tool">Scrapling · agency scraper</div>
+        <div class="engine-desc">Scrapes the full content of the top 10 ranking competitors per query. Extracts H-tag structure, named entities, statistics cited, FAQ patterns, internal linking density, schema deployed. Structured corpus, not raw HTML.</div>
+        <div class="engine-out"><strong>Output</strong><br/>Structured competitor content + pattern library</div>
+      </div>
+      <div class="engine-stage">
+        <div class="engine-num">5</div>
+        <div class="engine-title">Content agent synthesis</div>
+        <div class="engine-tool">cn-writer + cn-editor + llm-citation-optimizer</div>
+        <div class="engine-desc">Multi-skill agent merges: SEO recipe (1) + keyword priorities (2) + SERP blueprint (3) + competitor patterns (4) + CN brand voice + first-party data. Generates original pages with schema, FAQ, citation-capsule format. Built-in QA — anti-AI score, brand fit, SEO check.</div>
+        <div class="engine-out"><strong>Output</strong><br/>Ready-to-publish unique pages, schema-valid, QA-passed</div>
+      </div>
+    </div>
+
+    <div class="engine-example">
+      <div class="engine-example-label">Worked example · how the engine produces one page</div>
+      <div class="engine-example-h">Target: <code>/digital-nomad-stays-in-lisbon</code></div>
+      <div class="engine-example-flow">
+        <div class="engine-example-step"><strong>Stage 1</strong>Lisbon × digital-nomad recipe: 1,200-word destination hub + 6 FAQ + LocalBusiness schema + ItemList for 12-24 properties</div>
+        <div class="engine-example-arrow">→</div>
+        <div class="engine-example-step"><strong>Stage 2</strong>Keyword universe: 47 keywords ranging "digital nomad accommodation lisbon" (vol 880) through long-tail variants</div>
+        <div class="engine-example-arrow">→</div>
+        <div class="engine-example-step"><strong>Stage 3</strong>SERP analysis: AIO triggers on top 5 queries, PAA covers visa/wifi/coworking/cost</div>
+        <div class="engine-example-arrow">→</div>
+        <div class="engine-example-step"><strong>Stage 4</strong>Top 10 competitors scraped: avg 1,850 words, 8 H2s, 12 FAQ, 4 stats cited per page</div>
+        <div class="engine-example-arrow">→</div>
+        <div class="engine-example-step"><strong>Stage 5</strong>Page generated: 1,400 words, 8 entity-rich H2s, 8 FAQ in capsule format, schema validated, anti-AI 87 / brand 82 / SEO 91</div>
+      </div>
+      <p style="font-size: 13px; color: var(--ink-light); margin-top: 16px; line-height: 1.6;">Wall-clock time per page from spec to publish-ready: ~25 minutes of compute, ~10 minutes of human QA. At pilot scale that's 50 pages in 30 hours of orchestration. At Q3+ scale we run this in batches of 200.</p>
+    </div>
+
+    <div class="scale-row">
+      <div class="scale-cell">
+        <div class="scale-label">Q2 pilot scale</div>
+        <div class="scale-val"><em>~50</em> pages</div>
+        <div class="scale-sub">One microsite · one niche × geo · English</div>
+      </div>
+      <div class="scale-cell">
+        <div class="scale-label">Q3 step-up scale</div>
+        <div class="scale-val"><em>~500</em> pages</div>
+        <div class="scale-sub">2-3 microsites · multi-niche × multi-geo · 2 languages</div>
+      </div>
+      <div class="scale-cell">
+        <div class="scale-label">Year 2 ceiling</div>
+        <div class="scale-val"><em>5,000+</em> pages</div>
+        <div class="scale-sub">Full network · 5 languages · audit + content agents on autopilot</div>
+      </div>
+      <div class="scale-cell">
+        <div class="scale-label">What's not changing</div>
+        <div class="scale-val">Quality gate</div>
+        <div class="scale-sub">Anti-AI &gt;75 · brand fit &gt;75 · SEO &gt;80 · every page</div>
+      </div>
+    </div>
+
+    <p style="font-size: 13px; color: var(--ink-mid); margin-top: 22px; line-height: 1.65;"><strong style="color: var(--ink);">Why we can do this and most agencies can't:</strong> stages 1, 4, and 5 require infrastructure most agencies don't build — a fine-tuned SEO model, production scraping infrastructure that handles JS-heavy sites at scale, and a multi-skill content agent with brand-specific QA. We have all three already, built for our agency stack. The marginal cost of producing the 51st page is roughly the same as the 1st.</p>
+  </div>
+</section>
+
+<section style="background: var(--bg-alt); border-top: 1px solid var(--border);">
   <div class="wrap">
     <div class="sec-kicker">Your asks → our delivery</div>
     <h2>Every item you raised, mapped to the move it serves</h2>

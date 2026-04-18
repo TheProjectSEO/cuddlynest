@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
 :root {
   --ink: #0A1330;
@@ -116,6 +117,49 @@ h2 { font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1.2; max
 .scale-val { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 800; color: var(--ink); margin-top: 4px; letter-spacing: -0.5px; line-height: 1; }
 .scale-val em { color: var(--accent); font-style: normal; }
 .scale-sub { font-size: 12px; color: var(--ink-mid); margin-top: 6px; line-height: 1.4; }
+
+/* Strategy deep-dive */
+.strat-summary { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-top: 28px; margin-bottom: 8px; }
+.strat-sum-cell { background: var(--brand); color: white; border-radius: 10px; padding: 18px 20px; }
+.strat-sum-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }
+.strat-sum-val { font-family: 'Fraunces', serif; font-size: 30px; font-weight: 800; color: white; margin-top: 6px; letter-spacing: -0.6px; line-height: 1; }
+.strat-sum-val em { color: var(--accent); font-style: normal; }
+.strat-sum-sub { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 6px; line-height: 1.4; }
+
+.strat-block { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 26px 28px; margin-top: 20px; }
+.strat-num { display: inline-flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+.strat-num-chip { background: var(--accent); color: white; width: 24px; height: 24px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-size: 12px; }
+.strat-h { font-family: 'Fraunces', serif; font-size: 23px; font-weight: 700; color: var(--ink); margin-top: 10px; line-height: 1.25; letter-spacing: -0.4px; }
+.strat-lede { font-size: 14px; color: var(--ink-mid); margin-top: 10px; line-height: 1.65; max-width: 740px; }
+.strat-lede strong { color: var(--ink); }
+
+.strat-meta { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 18px; padding: 14px 0; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
+.strat-meta-cell { padding: 4px 6px; }
+.strat-meta-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--ink-light); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }
+.strat-meta-val { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; color: var(--ink); margin-top: 3px; line-height: 1.1; }
+.strat-meta-val em { color: var(--accent); font-style: normal; }
+
+.strat-chart-wrap { background: var(--bg); border: 1px solid var(--border-light); border-radius: 8px; padding: 16px; margin-top: 18px; }
+.strat-chart-wrap canvas { max-height: 360px !important; }
+
+.strat-targets { margin-top: 18px; }
+.strat-targets-h { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: var(--ink-light); text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 10px; }
+.strat-list { display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.strat-list-item { display: flex; justify-content: space-between; gap: 10px; padding: 6px 10px; background: var(--bg); border-radius: 5px; font-size: 12px; }
+.strat-list-item-name { color: var(--ink); font-weight: 500; }
+.strat-list-item-vol { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-weight: 600; white-space: nowrap; }
+
+.strat-pages-line { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 12px 16px; margin-top: 16px; border-radius: 0 6px 6px 0; }
+.strat-pages-line-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.7px; }
+.strat-pages-line-text { font-size: 14px; color: var(--ink); margin-top: 4px; line-height: 1.5; }
+.strat-pages-line-text strong { font-family: 'Fraunces', serif; font-weight: 700; }
+
+@media (max-width: 640px) {
+  .strat-block { padding: 20px 18px; }
+  .strat-h { font-size: 20px; }
+  .strat-meta { grid-template-columns: 1fr 1fr; }
+  .strat-chart-wrap canvas { max-height: 280px !important; }
+}
 
 /* Table */
 .tbl-wrap { margin-top: 26px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: white; }
@@ -342,6 +386,248 @@ h2 { font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1.2; max
       </div>
       <p class="move-why">Why this wins: speed of iteration is the moat in AI-era SEO — the rules shift every 30–60 days. An agency that ships weekly experiments outperforms one that ships quarterly plans. CN gets unfair iteration speed because our agents do the monotonous work at zero marginal cost.</p>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-kicker">The page strategy · deep dive</div>
+    <h2>Seven page strategies, top targets named, with addressable demand per strategy</h2>
+    <p class="sec-lede">This is the strategy itself, not framing. Each block below is a discrete page strategy with its own keyword universe, top targets, page count plan, and realistic Q2–Year 2 capture. The data is from DataForSEO Labs (US locale, April 2026). Total addressable across all seven: roughly 5 million monthly US searches.</p>
+
+    <div class="strat-summary">
+      <div class="strat-sum-cell">
+        <div class="strat-sum-label">Addressable monthly searches</div>
+        <div class="strat-sum-val"><em>~5M</em></div>
+        <div class="strat-sum-sub">Sum of US-only volume across all 7 strategies</div>
+      </div>
+      <div class="strat-sum-cell">
+        <div class="strat-sum-label">Year-1 page-count plan</div>
+        <div class="strat-sum-val">~1,300</div>
+        <div class="strat-sum-sub">Built incrementally Q2 → Q4 via the content engine</div>
+      </div>
+      <div class="strat-sum-cell">
+        <div class="strat-sum-label">Realistic Y1 capture</div>
+        <div class="strat-sum-val"><em>50–150K</em></div>
+        <div class="strat-sum-sub">Monthly organic visits at 1–3% capture rate</div>
+      </div>
+      <div class="strat-sum-cell">
+        <div class="strat-sum-label">Year-2 ceiling</div>
+        <div class="strat-sum-val">5,000+</div>
+        <div class="strat-sum-sub">Pages with localization multiplier (5 langs)</div>
+      </div>
+    </div>
+
+    <!-- STRATEGY 1: City × Hotels (US) -->
+    <div class="strat-block">
+      <div class="strat-num"><span class="strat-num-chip">1</span>City × Hotels — the US head</div>
+      <div class="strat-h">"Hotels in {city}" — top 100 US cities</div>
+      <p class="strat-lede">The biggest single-strategy demand pool for OTAs. Booking dominates the top 20 metros, but their <strong>winning template can be replicated</strong> at the city level for the next 80 — where ranking is meaningfully easier and CN's content engine can ship faster than any incumbent updates. We extend with modifier variants ("cheap hotels in", "luxury hotels in", "downtown {city}", "near airport") to cover the full intent shape per city.</p>
+      <div class="strat-meta">
+        <div class="strat-meta-cell"><div class="strat-meta-label">Top 100 cities · raw volume</div><div class="strat-meta-val"><em>~2.0M</em>/mo</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Base pages</div><div class="strat-meta-val">100</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">+ modifier variants</div><div class="strat-meta-val">~200</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Total page set</div><div class="strat-meta-val"><em>~300</em></div></div>
+      </div>
+      <div class="strat-chart-wrap"><canvas id="chart1"></canvas></div>
+      <div class="strat-targets">
+        <div class="strat-targets-h">Top 20 US targets · monthly volume</div>
+        <div class="strat-list">
+          <div class="strat-list-item"><span class="strat-list-item-name">Las Vegas</span><span class="strat-list-item-vol">135,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Chicago</span><span class="strat-list-item-vol">90,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Austin</span><span class="strat-list-item-vol">90,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Virginia Beach</span><span class="strat-list-item-vol">74,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">San Diego</span><span class="strat-list-item-vol">74,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Miami</span><span class="strat-list-item-vol">74,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Atlanta</span><span class="strat-list-item-vol">74,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Washington DC</span><span class="strat-list-item-vol">60,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Portland</span><span class="strat-list-item-vol">60,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">New York</span><span class="strat-list-item-vol">60,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">New Orleans</span><span class="strat-list-item-vol">60,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Los Angeles</span><span class="strat-list-item-vol">60,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Boston</span><span class="strat-list-item-vol">49,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Sacramento</span><span class="strat-list-item-vol">49,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Jacksonville</span><span class="strat-list-item-vol">49,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Santa Fe</span><span class="strat-list-item-vol">49,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Santa Monica</span><span class="strat-list-item-vol">40,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Louisville</span><span class="strat-list-item-vol">40,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Key West</span><span class="strat-list-item-vol">40,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Orlando</span><span class="strat-list-item-vol">33,100</span></div>
+        </div>
+      </div>
+      <div class="strat-pages-line">
+        <div class="strat-pages-line-label">Build plan</div>
+        <div class="strat-pages-line-text"><strong>Q2 pilot:</strong> 10 cities (top 10 by volume) as proof. <strong>Q3:</strong> 50 cities. <strong>Q4:</strong> 100 cities + amenity/price modifier variants (300 pages total).</div>
+      </div>
+    </div>
+
+    <!-- STRATEGY 2: International cities -->
+    <div class="strat-block">
+      <div class="strat-num"><span class="strat-num-chip">2</span>City × Hotels — international</div>
+      <div class="strat-h">Top 30 international cities by US-search volume</div>
+      <p class="strat-lede">Americans search for international hotel queries at high volume. CN can rank here because <strong>international SEO is more fragmented</strong> — Booking competes against locale-specific OTAs in each region (Trivago in DE, Trip in CN, Yatra in IN). Cleaner playing field.</p>
+      <div class="strat-meta">
+        <div class="strat-meta-cell"><div class="strat-meta-label">Top 30 intl cities · raw volume</div><div class="strat-meta-val"><em>~340K</em>/mo</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Base pages</div><div class="strat-meta-val">30</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">+ modifier variants</div><div class="strat-meta-val">~60</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Total page set</div><div class="strat-meta-val"><em>~90</em></div></div>
+      </div>
+      <div class="strat-chart-wrap"><canvas id="chart2"></canvas></div>
+      <div class="strat-pages-line">
+        <div class="strat-pages-line-label">Build plan</div>
+        <div class="strat-pages-line-text"><strong>Q3:</strong> Top 15 cities (Rome, Paris, Tokyo, London, Madrid, Dubai, Barcelona, Tampa, Honolulu, Amsterdam, Lisbon, Bangkok, Vienna, Prague, Singapore). <strong>Q4:</strong> Extend to top 30 + per-language variants.</div>
+      </div>
+    </div>
+
+    <!-- STRATEGY 3: Theme × City matrix -->
+    <div class="strat-block">
+      <div class="strat-num"><span class="strat-num-chip">3</span>Theme × City matrix — the long-tail engine</div>
+      <div class="strat-h">8 themes × 50 cities = 400 page intersections</div>
+      <p class="strat-lede">Themes (luxury, budget, pet-friendly, all-inclusive, boutique, family, beachfront, romantic) each have <strong>massive head-term volume</strong> AND <strong>compounding long-tail intent</strong> when paired with cities. Booking's filtered search results don't get dedicated landing pages with schema and FAQ — that's the gap. We build {theme} × {city} pages that rank because the SERP has space for them.</p>
+      <div class="strat-meta">
+        <div class="strat-meta-cell"><div class="strat-meta-label">Theme heads · combined</div><div class="strat-meta-val"><em>~1.3M</em>/mo</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">+ theme × city long-tail</div><div class="strat-meta-val">~600K/mo</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Page count (8 × 50)</div><div class="strat-meta-val">400</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Total addressable</div><div class="strat-meta-val"><em>~1.9M</em>/mo</div></div>
+      </div>
+      <div class="strat-chart-wrap"><canvas id="chart3"></canvas></div>
+      <div class="strat-targets">
+        <div class="strat-targets-h">Theme head-terms · monthly US volume</div>
+        <div class="strat-list">
+          <div class="strat-list-item"><span class="strat-list-item-name">all inclusive resorts</span><span class="strat-list-item-vol">301,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">ski resorts</span><span class="strat-list-item-vol">246,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">luxury hotels</span><span class="strat-list-item-vol">201,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">cheap hotels</span><span class="strat-list-item-vol">201,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">extended stay</span><span class="strat-list-item-vol">201,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">pet friendly hotels</span><span class="strat-list-item-vol">90,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">boutique hotels</span><span class="strat-list-item-vol">60,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">all inclusive vacation</span><span class="strat-list-item-vol">40,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">spa hotels</span><span class="strat-list-item-vol">22,200</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">casino hotels</span><span class="strat-list-item-vol">22,200</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">adults only resorts</span><span class="strat-list-item-vol">12,100</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">beachfront hotels</span><span class="strat-list-item-vol">9,900</span></div>
+        </div>
+      </div>
+      <div class="strat-pages-line">
+        <div class="strat-pages-line-label">Build plan</div>
+        <div class="strat-pages-line-text"><strong>Q3:</strong> 4 themes × top 25 cities = 100 pages. Pick themes with highest commercial intent (all-inclusive, luxury, pet-friendly, boutique). <strong>Q4:</strong> Extend to 8 themes × 50 cities = 400 pages.</div>
+      </div>
+    </div>
+
+    <!-- STRATEGY 4: Stay-Type × City -->
+    <div class="strat-block">
+      <div class="strat-num"><span class="strat-num-chip">4</span>Stay-Type × City matrix — vertical depth</div>
+      <div class="strat-h">8 stay-types × 50 cities = 400 page intersections</div>
+      <p class="strat-lede">Stay-type queries (vacation rentals, hostels, cabins, B&Bs, villas, treehouses, glamping, lodges) each pull 100K+ monthly. Pairing with cities creates the inventory-rich intersections OTAs run thin on. Vrbo dominates "vacation rentals," Hostelworld owns "hostels," but <strong>nobody owns the matrix</strong>: stay-type × city × language.</p>
+      <div class="strat-meta">
+        <div class="strat-meta-cell"><div class="strat-meta-label">Stay-type heads · combined</div><div class="strat-meta-val"><em>~1.3M</em>/mo</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">+ stay-type × city long-tail</div><div class="strat-meta-val">~500K/mo</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Page count (8 × 50)</div><div class="strat-meta-val">400</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Total addressable</div><div class="strat-meta-val"><em>~1.8M</em>/mo</div></div>
+      </div>
+      <div class="strat-chart-wrap"><canvas id="chart4"></canvas></div>
+      <div class="strat-targets">
+        <div class="strat-targets-h">Stay-type heads · monthly US volume</div>
+        <div class="strat-list">
+          <div class="strat-list-item"><span class="strat-list-item-name">vacation rentals</span><span class="strat-list-item-vol">246,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">hostels</span><span class="strat-list-item-vol">246,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">cabins</span><span class="strat-list-item-vol">165,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">bed and breakfast</span><span class="strat-list-item-vol">165,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">villas</span><span class="strat-list-item-vol">135,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">treehouses</span><span class="strat-list-item-vol">110,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">lodges</span><span class="strat-list-item-vol">110,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">glamping</span><span class="strat-list-item-vol">110,000</span></div>
+        </div>
+      </div>
+      <div class="strat-pages-line">
+        <div class="strat-pages-line-label">Build plan</div>
+        <div class="strat-pages-line-text"><strong>Q3:</strong> Pick 3 stay-types (cabins, glamping, treehouses — uncontested by big OTAs) × top 25 cities = 75 pages. <strong>Q4:</strong> Extend to 8 stay-types × 50 cities = 400 pages.</div>
+      </div>
+    </div>
+
+    <!-- STRATEGY 5: Niche × City (microsites — the moat) -->
+    <div class="strat-block">
+      <div class="strat-num"><span class="strat-num-chip">5</span>Niche × City — the microsite moat</div>
+      <div class="strat-h">Digital nomad · crypto-payable · long-stay · wellness — uncontested intersections</div>
+      <p class="strat-lede">Lower individual query volume but <strong>zero competition</strong> from big OTAs and <strong>high commercial intent</strong>. These are the spaces where CN can build entity authority without fighting incumbents. Each niche becomes its own microsite (Move 2) with 50–100 pages of geo + intent depth. Compounds into long-term ranking dominance for the niche.</p>
+      <div class="strat-meta">
+        <div class="strat-meta-cell"><div class="strat-meta-label">Niche head terms · combined</div><div class="strat-meta-val"><em>~50K</em>/mo</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">+ niche × city long-tail</div><div class="strat-meta-val">~150K/mo</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Microsites we ship</div><div class="strat-meta-val">3–5</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Pages per microsite</div><div class="strat-meta-val">50–100</div></div>
+      </div>
+      <div class="strat-targets">
+        <div class="strat-targets-h">Niche head terms (volume is small but intent is uncontested)</div>
+        <div class="strat-list">
+          <div class="strat-list-item"><span class="strat-list-item-name">extended stay (head)</span><span class="strat-list-item-vol">201,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">yoga retreats</span><span class="strat-list-item-vol">22,200</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">wellness retreats</span><span class="strat-list-item-vol">18,100</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">long stay hotels</span><span class="strat-list-item-vol">9,900</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">monthly rentals</span><span class="strat-list-item-vol">5,400</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">crypto hotels</span><span class="strat-list-item-vol">50</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">digital nomad accommodation</span><span class="strat-list-item-vol">40</span></div>
+        </div>
+      </div>
+      <div class="strat-pages-line">
+        <div class="strat-pages-line-label">Build plan</div>
+        <div class="strat-pages-line-text"><strong>Q2 pilot:</strong> Ship microsite #1 (recommend digital nomad × Lisbon as proof point — high intent, growing demand). <strong>Q3:</strong> Microsite #2 (long-stay rentals) + #3 (wellness retreats). <strong>Q4:</strong> Microsite #4 (crypto-payable). Each = 50+ pages.</div>
+      </div>
+    </div>
+
+    <!-- STRATEGY 6: State × Hotels -->
+    <div class="strat-block">
+      <div class="strat-num"><span class="strat-num-chip">6</span>State × Hotels — coverage layer</div>
+      <div class="strat-h">50 US states + top regions → state-hub pages that funnel to city pages</div>
+      <p class="strat-lede">Lower per-page volume than city queries (~3–10K/mo per state vs 30–135K/mo per city), but state pages serve as <strong>internal-linking hubs</strong> that distribute authority to underlying city pages. They also rank for "best places to stay in {state}" intent and seasonal/regional queries. Mostly a structural play, not a head-traffic play.</p>
+      <div class="strat-meta">
+        <div class="strat-meta-cell"><div class="strat-meta-label">50 states · raw volume</div><div class="strat-meta-val"><em>~120K</em>/mo</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">+ regional ("Pacific NW", "New England")</div><div class="strat-meta-val">~30K/mo</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Page count</div><div class="strat-meta-val">~60</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Primary value</div><div class="strat-meta-val">Internal linking hub</div></div>
+      </div>
+      <div class="strat-targets">
+        <div class="strat-targets-h">Top state targets · monthly volume</div>
+        <div class="strat-list">
+          <div class="strat-list-item"><span class="strat-list-item-name">Hawaii</span><span class="strat-list-item-vol">22,200</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Florida</span><span class="strat-list-item-vol">9,900</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">California</span><span class="strat-list-item-vol">6,600</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Texas</span><span class="strat-list-item-vol">2,900</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Colorado</span><span class="strat-list-item-vol">2,900</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Arizona</span><span class="strat-list-item-vol">2,900</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">Nevada</span><span class="strat-list-item-vol">720</span></div>
+        </div>
+      </div>
+      <div class="strat-pages-line">
+        <div class="strat-pages-line-label">Build plan</div>
+        <div class="strat-pages-line-text"><strong>Q3:</strong> Top 15 travel states (HI, FL, CA, NY, TX, NV, CO, AZ, GA, NC, TN, OR, WA, MA, VA). <strong>Q4:</strong> All 50 + 10 named regions.</div>
+      </div>
+    </div>
+
+    <!-- STRATEGY 7: Localization layer -->
+    <div class="strat-block">
+      <div class="strat-num"><span class="strat-num-chip">7</span>Localization layer — the multiplier</div>
+      <div class="strat-h">5-language coverage (en/es/fr/de/it) on the strategies above</div>
+      <p class="strat-lede">CuddlyNest's blog already supports 5 languages via the existing Mistral translation pipeline (in <code>cuddlynest-blog-new</code>). Each strategy's pages can be translated and indexed per locale. This is a <strong>page-count multiplier</strong> rather than a new strategy — but it's where 60–70% of total Year-2 reach lives, since US-only volume is half of global travel intent.</p>
+      <div class="strat-meta">
+        <div class="strat-meta-cell"><div class="strat-meta-label">Page-count multiplier</div><div class="strat-meta-val"><em>5×</em></div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Effective addressable lift</div><div class="strat-meta-val"><em>~2×</em></div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Year-2 page ceiling</div><div class="strat-meta-val">~6,500</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Existing infra</div><div class="strat-meta-val">Mistral pipeline live</div></div>
+      </div>
+      <div class="strat-pages-line">
+        <div class="strat-pages-line-label">Build plan</div>
+        <div class="strat-pages-line-text"><strong>Q4:</strong> Spanish first (largest single non-English market for travel). <strong>Year 2 Q1:</strong> Add French + German + Italian. Per-language QA loop with the content engine.</div>
+      </div>
+    </div>
+
+    <!-- ROLL-UP CHART -->
+    <div class="strat-block">
+      <div class="strat-num"><span class="strat-num-chip">∑</span>Roll-up · how it builds across the year</div>
+      <div class="strat-h">Cumulative page count + addressable demand · Q2 → Year 2</div>
+      <p class="strat-lede">The pilot ships ~50 pages in Q2 to prove the engine. Q3 step-up unlocks the city-grid build. Q4 extends to themes + stay-types + state hubs. Year 2 adds localization. By Year 2 end CuddlyNest has 5,000+ unique pages across the seven strategies — built incrementally, not in a big-bang launch.</p>
+      <div class="strat-chart-wrap" style="min-height: 300px;"><canvas id="chart5"></canvas></div>
+    </div>
+
   </div>
 </section>
 
@@ -579,6 +865,135 @@ h2 { font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1.2; max
     <div class="footer-meta">Private pilot proposal · shareable by link · noindex</div>
   </div>
 </footer>
+
+<script>
+(function() {
+  'use strict';
+  function fmt(n) {
+    if (n >= 1000000) return (n/1000000).toFixed(n % 1000000 === 0 ? 0 : 1) + 'M';
+    if (n >= 1000) return (n/1000).toFixed(0) + 'K';
+    return n;
+  }
+  var chartFont = { family: 'Inter', size: 11 };
+  var monoFont = { family: 'JetBrains Mono', size: 10 };
+  var commonOpts = {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: function(ctx) { return fmt(ctx.parsed.x || ctx.parsed.y) + ' /mo'; } } }
+    }
+  };
+
+  function makeBar(elId, labels, data, primary) {
+    var el = document.getElementById(elId);
+    if (!el) return;
+    return new Chart(el, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          data: data,
+          backgroundColor: data.map(function(_, i) { return i === primary ? '#E85A4F' : '#1A2847'; }),
+          borderRadius: 3
+        }]
+      },
+      options: Object.assign({}, commonOpts, {
+        indexAxis: 'y',
+        scales: {
+          x: { ticks: { font: monoFont, callback: function(v) { return fmt(v); } }, grid: { color: 'rgba(42,50,71,0.05)' } },
+          y: { ticks: { font: chartFont }, grid: { display: false } }
+        }
+      })
+    });
+  }
+
+  // Chart 1: Top 20 US cities
+  makeBar('chart1',
+    ['Las Vegas','Chicago','Austin','Virginia Beach','San Diego','Miami','Atlanta','Washington DC','Portland','New York','New Orleans','Los Angeles','Boston','Sacramento','Jacksonville','Santa Fe','Santa Monica','Louisville','Key West','Orlando'],
+    [135000,90500,90500,74000,74000,74000,74000,60500,60500,60500,60500,60500,49500,49500,49500,49500,40500,40500,40500,33100],
+    0
+  );
+
+  // Chart 2: Top 15 intl cities
+  makeBar('chart2',
+    ['Rome','Paris','Tokyo','London','Madrid','Dubai','Tampa','Honolulu','Barcelona','Amsterdam','Lisbon','Bangkok','Vienna','Singapore','Prague'],
+    [49500,49500,33100,33100,22200,22200,14800,14800,18100,14800,9900,9900,6600,6600,6600],
+    0
+  );
+
+  // Chart 3: Top themes
+  makeBar('chart3',
+    ['all inclusive resorts','ski resorts','luxury hotels','cheap hotels','extended stay','pet friendly hotels','boutique hotels','all inclusive vacation','spa hotels','casino hotels','adults only resorts','beachfront hotels'],
+    [301000,246000,201000,201000,201000,90500,60500,40500,22200,22200,12100,9900],
+    0
+  );
+
+  // Chart 4: Top stay-types
+  makeBar('chart4',
+    ['vacation rentals','hostels','cabins','bed and breakfast','villas','treehouses','lodges','glamping'],
+    [246000,246000,165000,165000,135000,110000,110000,110000],
+    0
+  );
+
+  // Chart 5: Cumulative pages + addressable timeline
+  var el5 = document.getElementById('chart5');
+  if (el5) {
+    new Chart(el5, {
+      type: 'bar',
+      data: {
+        labels: ['Q2 (M3)', 'Q3 (M6)', 'Q4 (M9)', 'Y2 Q1 (M12)', 'Y2 Q2 (M15)', 'Y2 Q3 (M18)'],
+        datasets: [
+          {
+            type: 'bar',
+            label: 'Cumulative pages live',
+            data: [50, 250, 800, 1600, 3500, 5500],
+            backgroundColor: '#E85A4F',
+            borderRadius: 4,
+            yAxisID: 'y',
+            order: 2
+          },
+          {
+            type: 'line',
+            label: 'Addressable monthly visits (capture est)',
+            data: [800, 6000, 28000, 75000, 180000, 320000],
+            borderColor: '#1A2847',
+            backgroundColor: 'rgba(26,40,71,0.08)',
+            fill: true,
+            tension: 0.35,
+            borderWidth: 2.5,
+            pointRadius: 4,
+            pointBackgroundColor: '#1A2847',
+            yAxisID: 'y1',
+            order: 1
+          }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { usePointStyle: true, padding: 14, font: chartFont } },
+          tooltip: { callbacks: { label: function(ctx) { return ctx.dataset.label + ': ' + fmt(ctx.parsed.y); } } }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: monoFont } },
+          y: {
+            type: 'linear', position: 'left',
+            ticks: { font: monoFont, callback: function(v) { return fmt(v); }, color: '#E85A4F' },
+            grid: { color: 'rgba(42,50,71,0.05)' },
+            title: { display: true, text: 'Pages', color: '#E85A4F', font: monoFont }
+          },
+          y1: {
+            type: 'linear', position: 'right',
+            ticks: { font: monoFont, callback: function(v) { return fmt(v); }, color: '#1A2847' },
+            grid: { drawOnChartArea: false },
+            title: { display: true, text: 'Monthly visits', color: '#1A2847', font: monoFont }
+          }
+        }
+      }
+    });
+  }
+})();
+</script>
 
 </body>
 </html>

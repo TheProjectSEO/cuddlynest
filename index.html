@@ -398,23 +398,23 @@ h2 { font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1.2; max
     <div class="strat-summary">
       <div class="strat-sum-cell">
         <div class="strat-sum-label">Addressable monthly searches</div>
-        <div class="strat-sum-val"><em>~5M</em></div>
-        <div class="strat-sum-sub">Sum of US-only volume across all 7 strategies</div>
+        <div class="strat-sum-val"><em>~8M</em></div>
+        <div class="strat-sum-sub">US-only · sum across 9 strategies (DataForSEO Apr 2026)</div>
       </div>
       <div class="strat-sum-cell">
         <div class="strat-sum-label">Year-1 page-count plan</div>
-        <div class="strat-sum-val">~1,300</div>
+        <div class="strat-sum-val">~1,500</div>
         <div class="strat-sum-sub">Built incrementally Q2 → Q4 via the content engine</div>
       </div>
       <div class="strat-sum-cell">
         <div class="strat-sum-label">Realistic Y1 capture</div>
-        <div class="strat-sum-val"><em>50–150K</em></div>
+        <div class="strat-sum-val"><em>80–250K</em></div>
         <div class="strat-sum-sub">Monthly organic visits at 1–3% capture rate</div>
       </div>
       <div class="strat-sum-cell">
         <div class="strat-sum-label">Year-2 ceiling</div>
-        <div class="strat-sum-val">5,000+</div>
-        <div class="strat-sum-sub">Pages with localization multiplier (5 langs)</div>
+        <div class="strat-sum-val">8,000+</div>
+        <div class="strat-sum-sub">Pages with localization layer + flights if opened</div>
       </div>
     </div>
 
@@ -424,12 +424,29 @@ h2 { font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1.2; max
       <div class="strat-h">"Hotels in {city}" — top 100 US cities</div>
       <p class="strat-lede">The biggest single-strategy demand pool for OTAs. Booking dominates the top 20 metros, but their <strong>winning template can be replicated</strong> at the city level for the next 80 — where ranking is meaningfully easier and CN's content engine can ship faster than any incumbent updates. We extend with modifier variants ("cheap hotels in", "luxury hotels in", "downtown {city}", "near airport") to cover the full intent shape per city.</p>
       <div class="strat-meta">
-        <div class="strat-meta-cell"><div class="strat-meta-label">Top 100 cities · raw volume</div><div class="strat-meta-val"><em>~2.0M</em>/mo</div></div>
-        <div class="strat-meta-cell"><div class="strat-meta-label">Base pages</div><div class="strat-meta-val">100</div></div>
-        <div class="strat-meta-cell"><div class="strat-meta-label">+ modifier variants</div><div class="strat-meta-val">~200</div></div>
-        <div class="strat-meta-cell"><div class="strat-meta-label">Total page set</div><div class="strat-meta-val"><em>~300</em></div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Base "hotels in {city}" · top 100</div><div class="strat-meta-val"><em>~2.0M</em>/mo</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">+ "luxury / cheap / best" variants</div><div class="strat-meta-val"><em>~1.0M</em>/mo</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Total page set</div><div class="strat-meta-val">~400</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Strategy addressable</div><div class="strat-meta-val"><em>~3.0M</em>/mo</div></div>
       </div>
       <div class="strat-chart-wrap"><canvas id="chart1"></canvas></div>
+      <div class="strat-targets">
+        <div class="strat-targets-h">Variant data · "luxury / cheap / best hotels in {city}" — top 10 cities</div>
+        <div class="strat-list">
+          <div class="strat-list-item"><span class="strat-list-item-name">luxury hotels in las vegas</span><span class="strat-list-item-vol">135,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">luxury hotels in new york</span><span class="strat-list-item-vol">110,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">luxury hotels in chicago</span><span class="strat-list-item-vol">40,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">cheap hotels in new york</span><span class="strat-list-item-vol">40,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">cheap hotels in las vegas</span><span class="strat-list-item-vol">33,100</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">best hotels in chicago</span><span class="strat-list-item-vol">18,100</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">cheap hotels in chicago</span><span class="strat-list-item-vol">14,800</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">cheap hotels in orlando</span><span class="strat-list-item-vol">14,800</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">best hotels in miami</span><span class="strat-list-item-vol">14,800</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">luxury hotels in nashville</span><span class="strat-list-item-vol">12,100</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">luxury hotels in miami</span><span class="strat-list-item-vol">12,100</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">luxury hotels in los angeles</span><span class="strat-list-item-vol">12,100</span></div>
+        </div>
+      </div>
       <div class="strat-targets">
         <div class="strat-targets-h">Top 20 US targets · monthly volume</div>
         <div class="strat-list">
@@ -620,12 +637,82 @@ h2 { font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1.2; max
       </div>
     </div>
 
+    <!-- STRATEGY 8: Things to Do (informational funnel) -->
+    <div class="strat-block">
+      <div class="strat-num"><span class="strat-num-chip">8</span>Things to Do × City — informational entrypoint</div>
+      <div class="strat-h">Massive informational demand that funnels into bookings via internal linking</div>
+      <p class="strat-lede">"Things to do in {city}" is one of the highest-volume travel content surfaces on the web — and Tripadvisor + Google Maps dominate. CN doesn't need to beat them on the head term; it needs to <strong>own the long-tail</strong> ("free things", "things at night", "things in december", "with kids", etc.) and convert with citation-capsule schema. Each page becomes an informational entrypoint that funnels readers to the matching stays via dense internal linking.</p>
+      <div class="strat-meta">
+        <div class="strat-meta-cell"><div class="strat-meta-label">Top 30 cities · raw volume</div><div class="strat-meta-val"><em>~1.2M</em>/mo</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">+ time/audience modifiers</div><div class="strat-meta-val">~600K/mo</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Page count plan</div><div class="strat-meta-val">~150</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Funnel role</div><div class="strat-meta-val">Top-of-funnel</div></div>
+      </div>
+      <div class="strat-chart-wrap"><canvas id="chart6"></canvas></div>
+      <div class="strat-targets">
+        <div class="strat-targets-h">Top 12 "things to do" targets · monthly US volume</div>
+        <div class="strat-list">
+          <div class="strat-list-item"><span class="strat-list-item-name">things to do in chicago</span><span class="strat-list-item-vol">135,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">things to do in seattle</span><span class="strat-list-item-vol">90,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">things to do in nashville</span><span class="strat-list-item-vol">90,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">things to do in miami</span><span class="strat-list-item-vol">90,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">things to do in austin</span><span class="strat-list-item-vol">74,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">things to do in las vegas</span><span class="strat-list-item-vol">60,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">things to do in portland</span><span class="strat-list-item-vol">49,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">things to do in new york</span><span class="strat-list-item-vol">49,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">things to do in tokyo</span><span class="strat-list-item-vol">40,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">things to do in paris</span><span class="strat-list-item-vol">33,100</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">things to do in los angeles</span><span class="strat-list-item-vol">33,100</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">things to do in london</span><span class="strat-list-item-vol">33,100</span></div>
+        </div>
+      </div>
+      <div class="strat-pages-line">
+        <div class="strat-pages-line-label">Build plan</div>
+        <div class="strat-pages-line-text"><strong>Q3:</strong> 30 cities × base "things to do" page. <strong>Q4:</strong> Add modifier variants (free / with kids / at night / in {month}) = ~150 pages. Plus internal linking matrix that funnels readers to the matching /hotels/{city} pages from Strategy 1.</div>
+      </div>
+    </div>
+
+    <!-- STRATEGY 9: Flights -->
+    <div class="strat-block">
+      <div class="strat-num"><span class="strat-num-chip">9</span>Flights × Destination — the biggest single demand pool (when CN opens flights publicly)</div>
+      <div class="strat-h">Currently gated to logged-in users · ~1.5M/mo addressable when SEO-opened</div>
+      <p class="strat-lede">CuddlyNest's flights vertical is live for logged-in users only today. <strong>Opening it to public SEO is a strategic decision pending product team alignment</strong> — not in Q2 scope. Listed here so leadership sees the demand size and can make an informed call. Flights is the single biggest demand pool in travel SEO, larger than hotels-by-city.</p>
+      <div class="strat-meta">
+        <div class="strat-meta-cell"><div class="strat-meta-label">Top 30 destinations · raw volume</div><div class="strat-meta-val"><em>~1.5M</em>/mo</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">+ "cheap flights" variants</div><div class="strat-meta-val">~600K/mo</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">+ route pages ({orig} to {dest})</div><div class="strat-meta-val">~300K/mo</div></div>
+        <div class="strat-meta-cell"><div class="strat-meta-label">Status</div><div class="strat-meta-val">Q4+ if opened</div></div>
+      </div>
+      <div class="strat-chart-wrap"><canvas id="chart7"></canvas></div>
+      <div class="strat-targets">
+        <div class="strat-targets-h">Top 12 "flights to" targets · monthly US volume</div>
+        <div class="strat-list">
+          <div class="strat-list-item"><span class="strat-list-item-name">flights to new york</span><span class="strat-list-item-vol">201,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">flights to miami</span><span class="strat-list-item-vol">201,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">flights to orlando</span><span class="strat-list-item-vol">165,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">flights to chicago</span><span class="strat-list-item-vol">110,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">flights to las vegas</span><span class="strat-list-item-vol">90,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">flights to london</span><span class="strat-list-item-vol">74,000</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">flights to tokyo</span><span class="strat-list-item-vol">60,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">flights to paris</span><span class="strat-list-item-vol">60,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">flights to los angeles</span><span class="strat-list-item-vol">60,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">flights to honolulu</span><span class="strat-list-item-vol">40,500</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">flights to dubai</span><span class="strat-list-item-vol">27,100</span></div>
+          <div class="strat-list-item"><span class="strat-list-item-name">cheap flights to japan</span><span class="strat-list-item-vol">22,200</span></div>
+        </div>
+      </div>
+      <div class="strat-pages-line">
+        <div class="strat-pages-line-label">Build plan (deferred — pending product decision)</div>
+        <div class="strat-pages-line-text"><strong>Pre-requisite:</strong> CN product team opens flights to public + provides API access. <strong>Q4 if opened:</strong> 30 destination pages + 20 origin-route pairs. <strong>Y2:</strong> 100 destinations + 200 routes + airline pages.</div>
+      </div>
+    </div>
+
     <!-- ROLL-UP CHART -->
     <div class="strat-block">
       <div class="strat-num"><span class="strat-num-chip">∑</span>Roll-up · how it builds across the year</div>
       <div class="strat-h">Cumulative page count + addressable demand · Q2 → Year 2</div>
-      <p class="strat-lede">The pilot ships ~50 pages in Q2 to prove the engine. Q3 step-up unlocks the city-grid build. Q4 extends to themes + stay-types + state hubs. Year 2 adds localization. By Year 2 end CuddlyNest has 5,000+ unique pages across the seven strategies — built incrementally, not in a big-bang launch.</p>
-      <div class="strat-chart-wrap" style="min-height: 300px;"><canvas id="chart5"></canvas></div>
+      <p class="strat-lede">The pilot ships ~50 pages in Q2 to prove the engine. Q3 step-up unlocks the city-grid build (Strategies 1, 3, 4). Q4 extends to themes + stay-types + state hubs + things-to-do (Strategies 6, 8). Year 2 adds localization (Strategy 7) and flights if CN opens it (Strategy 9). By Year 2 end CuddlyNest has 5,000+ unique pages across the nine strategies — built incrementally with measurable lift each step.</p>
+      <div class="strat-chart-wrap" style="min-height: 320px;"><canvas id="chart5"></canvas></div>
     </div>
 
   </div>
@@ -935,6 +1022,20 @@ h2 { font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1.2; max
     0
   );
 
+  // Chart 6: Things to do × city
+  makeBar('chart6',
+    ['things to do in chicago','things to do in seattle','things to do in nashville','things to do in miami','things to do in austin','things to do in las vegas','things to do in portland','things to do in new york','things to do in tokyo','things to do in paris','things to do in los angeles','things to do in london'],
+    [135000,90500,90500,90500,74000,60500,49500,49500,40500,33100,33100,33100],
+    0
+  );
+
+  // Chart 7: Flights × destination
+  makeBar('chart7',
+    ['flights to new york','flights to miami','flights to orlando','flights to chicago','flights to las vegas','flights to london','flights to tokyo','flights to paris','flights to los angeles','flights to honolulu','flights to dubai','cheap flights to japan'],
+    [201000,201000,165000,110000,90500,74000,60500,60500,60500,40500,27100,22200],
+    0
+  );
+
   // Chart 5: Cumulative pages + addressable timeline
   var el5 = document.getElementById('chart5');
   if (el5) {
@@ -946,7 +1047,7 @@ h2 { font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1.2; max
           {
             type: 'bar',
             label: 'Cumulative pages live',
-            data: [50, 250, 800, 1600, 3500, 5500],
+            data: [50, 350, 1100, 2500, 5000, 8000],
             backgroundColor: '#E85A4F',
             borderRadius: 4,
             yAxisID: 'y',
@@ -955,7 +1056,7 @@ h2 { font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1.2; max
           {
             type: 'line',
             label: 'Addressable monthly visits (capture est)',
-            data: [800, 6000, 28000, 75000, 180000, 320000],
+            data: [1200, 12000, 55000, 150000, 320000, 500000],
             borderColor: '#1A2847',
             backgroundColor: 'rgba(26,40,71,0.08)',
             fill: true,
